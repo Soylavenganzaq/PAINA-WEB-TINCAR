@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TinCar - Arrienda tu parqueadero o encuentra el perfecto para ti</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            padding: 1rem 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #D4A844;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #D4A844;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #D4A844, #F4C542);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid #D4A844;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 168, 68, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 150px 0 100px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.3);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: slideInUp 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            animation: slideInUp 1s ease-out 0.2s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: slideInUp 1s ease-out 0.4s both;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 100px 0;
+            background: #f8f9fa;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #D4A844;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        /* How it works */
+        .how-it-works {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, #D4A844, #F4C542);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 1rem;
+        }
+
+        /* App Preview */
+        .app-preview {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .app-mockup {
+            max-width: 300px;
+            margin: 2rem auto;
+            background: white;
+            border-radius: 25px;
+            padding: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .mockup-screen {
+            background: #f8f9fa;
+            height: 500px;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #333;
+        }
+
+        /* CTA Section */
+        .cta {
+            padding: 100px 0;
+            background: #D4A844;
+            color: white;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: #D4A844;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section ul li a:hover {
+            color: #D4A844;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #333;
+        }
+
+        /* Animations */
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .auth-buttons {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+
+        /* Login Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 400px;
+            position: relative;
+            animation: slideInUp 0.3s ease-out;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            position: absolute;
+            top: 10px;
+            right: 15px;
+        }
+
+        .close:hover {
+            color: #000;
+        }
+
+        .modal h2 {
+            color: #333;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #D4A844;
+        }
+
+        .user-type-toggle {
+            display: flex;
+            background: #f0f0f0;
+            border-radius: 25px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+
+        .toggle-option {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            background: transparent;
+        }
+
+        .toggle-option.active {
+            background: #D4A844;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">
+                🏠🚗 TinCar
+            </div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#caracteristicas">Características</a></li>
+                <li><a href="#como-funciona">Cómo funciona</a></li>
+                <li><a href="#app">App</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <a href="#" class="btn btn-secondary" onclick="openLoginModal()">Iniciar Sesión</a>
+                <a href="#" class="btn btn-primary" onclick="openRegisterModal()">Registrarse</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero" id="inicio">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Encuentra el parqueadero perfecto</h1>
+                <p>Conectamos propietarios de parqueaderos con conductores que necesitan un lugar seguro para aparcar</p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn btn-primary" style="font-size: 1.1rem; padding: 15px 30px;">Descargar App</a>
+                    <a href="#como-funciona" class="btn btn-secondary" style="font-size: 1.1rem; padding: 15px 30px;">Ver cómo funciona</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="caracteristicas">
+        <div class="container">
+            <h2 class="section-title">¿Por qué elegir TinCar?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📍</div>
+                    <h3>Ubicación en tiempo real</h3>
+                    <p>Encuentra parqueaderos cercanos a tu ubicación con disponibilidad inmediata y precios actualizados.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💳</div>
+                    <h3>Pagos seguros en línea</h3>
+                    <p>Realiza pagos seguros directamente desde la app. Acepta tarjetas de crédito, débito y billeteras digitales.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Reserva instantánea</h3>
+                    <p>Reserva tu parqueadero con unos pocos toques y recibe confirmación inmediata con todos los detalles.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏠</div>
+                    <h3>Para propietarios</h3>
+                    <p>Monetiza tu parqueadero privado. Gestiona reservas, precios y disponibilidad desde tu panel de control.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Seguridad garantizada</h3>
+                    <p>Todos los parqueaderos son verificados. Sistema de calificaciones y comentarios para mayor confianza.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⭐</div>
+                    <h3>Soporte 24/7</h3>
+                    <p>Atención al cliente disponible las 24 horas para resolver cualquier inconveniente o duda que tengas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="how-it-works" id="como-funciona">
+        <div class="container">
+            <h2 class="section-title">¿Cómo funciona TinCar?</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Busca</h3>
+                    <p>Ingresa tu ubicación y encuentra parqueaderos disponibles cerca de ti con precios y horarios.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Reserva</h3>
+                    <p>Selecciona el parqueadero que más te convenga y realiza tu reserva con el tiempo que necesites.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Paga</h3>
+                    <p>Realiza el pago de forma segura a través de la app con tu método de pago preferido.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Disfruta</h3>
+                    <p>Llega al parqueadero, presenta tu código de reserva y estaciona tu vehículo con tranquilidad.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="app-preview" id="app">
+        <div class="container">
+            <h2 class="section-title">Próximamente en tu dispositivo móvil</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 2rem;">Estamos desarrollando la mejor experiencia móvil para que encuentres y arriendess parqueaderos de manera fácil y rápida.</p>
+            <div class="app-mockup">
+                <div class="mockup-screen">
+                    <div style="font-size: 4rem; margin-bottom: 1rem;">📱</div>
+                    <h3 style="color: #D4A844; margin-bottom: 1rem;">TinCar App</h3>
+                    <p style="color: #666;">✓ Búsqueda inteligente</p>
+                    <p style="color: #666;">✓ Reservas instantáneas</p>
+                    <p style="color: #666;">✓ Pagos seguros</p>
+                    <p style="color: #666;">✓ Navegación GPS</p>
+                </div>
+            </div>
+            <p style="margin-top: 2rem;">Disponible pronto en App Store y Google Play</p>
+        </div>
+    </section>
+
+    <section class="cta">
+        <div class="container">
+            <h2>¿Listo para empezar?</h2>
+            <p>Únete a la revolución del estacionamiento inteligente</p>
+            <a href="#" class="btn" style="background: white; color: #D4A844; font-size: 1.2rem; padding: 15px 30px;" onclick="openRegisterModal()">Crear cuenta gratis</a>
+        </div>
+    </section>
+
+    <footer id="contacto">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>TinCar</h3>
+                    <p>La plataforma líder en Colombia para el arrendamiento de parqueaderos privados. Conectando propietarios con conductores.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Para Usuarios</h3>
+                    <ul>
+                        <li><a href="#">Buscar parqueaderos</a></li>
+                        <li><a href="#">Hacer reserva</a></li>
+                        <li><a href="#">Métodos de pago</a></li>
+                        <li><a href="#">Soporte</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Para Propietarios</h3>
+                    <ul>
+                        <li><a href="#">Registrar parqueadero</a></li>
+                        <li><a href="#">Gestionar reservas</a></li>
+                        <li><a href="#">Configurar precios</a></li>
+                        <li><a href="#">Panel de control</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li>📧 info@tincar.co</li>
+                        <li>📞 +57 (1) 234-5678</li>
+                        <li>📍 Bogotá, Colombia</li>
+                        <li>🕐 Lun-Vie: 8AM-8PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 TinCar. Todos los derechos reservados. | Términos y Condiciones | Política de Privacidad</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>Iniciar Sesión</h2>
+            <div class="user-type-toggle">
+                <button class="toggle-option active" onclick="setUserType('usuario')">Usuario</button>
+                <button class="toggle-option" onclick="setUserType('propietario')">Propietario</button>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Correo electrónico</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Iniciar Sesión</button>
+            </form>
+            <p style="text-align: center; margin-top: 1rem;">
+                ¿No tienes cuenta? <a href="#" onclick="openRegisterModal()" style="color: #D4A844;">Regístrate aquí</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>Crear Cuenta</h2>
+            <div class="user-type-toggle">
+                <button class="toggle-option active" onclick="setUserType('usuario')">Usuario</button>
+                <button class="toggle-option" onclick="setUserType('propietario')">Propietario</button>
+            </div>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="fullName">Nombre completo</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Correo electrónico</label>
+                    <input type="email" id="regEmail" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Teléfono</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Contraseña</label>
+                    <input type="password" id="regPassword" name="password" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirmar contraseña</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Crear Cuenta</button>
+            </form>
+            <p style="text-align: center; margin-top: 1rem;">
+                ¿Ya tienes cuenta? <a href="#" onclick="openLoginModal()" style="color: #D4A844;">Inicia sesión aquí</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        let currentUserType = 'usuario';
+
+        function openLoginModal() {
+            closeModal();
+            document.getElementById('loginModal').style.display = 'block';
+        }
+
+        function openRegisterModal() {
+            closeModal();
+            document.getElementById('registerModal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('loginModal').style.display = 'none';
+            document.getElementById('registerModal').style.display = 'none';
+        }
+
+        function setUserType(type) {
+            currentUserType = type;
+            
+            // Update toggle buttons in both modals
+            document.querySelectorAll('.toggle-option').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.toggle-option').forEach(btn => {
+                if ((type === 'usuario' && btn.textContent === 'Usuario') || 
+                    (type === 'propietario' && btn.textContent === 'Propietario')) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const loginModal = document.getElementById('loginModal');
+            const registerModal = document.getElementById('registerModal');
+            
+            if (event.target === loginModal || event.target === registerModal) {
+                closeModal();
+            }
+        }
+
+        // Form submissions
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            // Simulate login
+            alert(`Iniciando sesión como ${currentUserType} con email: ${email}`);
+            closeModal();
+        });
+
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const fullName = document.getElementById('fullName').value;
+            const email = document.getElementById('regEmail').value;
+            const phone = document.getElementById('phone').value;
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                alert('Las contraseñas no coinciden');
+                return;
+            }
+            
+            // Simulate registration
+            alert(`Cuenta creada exitosamente como ${currentUserType}\nNombre: ${fullName}\nEmail: ${email}`);
+            closeModal();
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Animate elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInLeft 0.6s ease-out forwards';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card, .step').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
